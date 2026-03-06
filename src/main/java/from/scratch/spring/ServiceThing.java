@@ -1,6 +1,8 @@
 package from.scratch.spring;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Example;
+import org.springframework.data.domain.ExampleMatcher;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -26,6 +28,28 @@ public class ServiceThing {
 
     public List<ThingDTOResponse> getAllThings(){
         return thingRepository.findAll().stream().map(this::toResponse).collect(Collectors.toList());
+    }
+
+    public List<ThingDTOResponse> searchByFamilyName(String familyName){
+        return thingRepository.findByFamilyName(familyName).stream().map(this::toResponse).collect(Collectors.toList());
+    }
+
+    public List<ThingDTOResponse> searchByGender(Thing.Gender gender){
+        return thingRepository.findByGender(gender).stream().map(this::toResponse).collect(Collectors.toList());
+    }
+
+    public List<ThingDTOResponse> searchThings(String familyName, Thing.Gender gender) {
+        if (familyName != null && gender != null) {
+            return thingRepository.findByFamilyNameAndGender(familyName, gender)
+                    .stream().map(this::toResponse).toList();
+        } else if (familyName != null) {
+            return thingRepository.findByFamilyName(familyName)
+                    .stream().map(this::toResponse).toList();
+        } else if (gender != null) {
+            return thingRepository.findByGender(gender)
+                    .stream().map(this::toResponse).toList();
+        }
+        return getAllThings();
     }
 
     public void deleteThing(String id){

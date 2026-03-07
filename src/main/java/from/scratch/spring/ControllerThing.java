@@ -1,5 +1,6 @@
 package from.scratch.spring;
 
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -52,7 +53,7 @@ public class ControllerThing {
     }
 
     @PostMapping("/thing")
-    public ResponseEntity<ThingDTOResponse> createThing(@RequestBody ThingDTO newThing){
+    public ResponseEntity<ThingDTOResponse> createThing(@Valid @RequestBody ThingDTO newThing){
         return ResponseEntity.status(HttpStatus.CREATED).body(serviceThing.createThing(newThing));
     }
 

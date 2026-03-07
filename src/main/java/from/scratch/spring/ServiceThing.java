@@ -21,7 +21,7 @@ public class ServiceThing {
 
     public ThingDTOResponse getThingById(String id){
         Thing result = thingRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Patient not found: " + id));
+                .orElseThrow(() -> new ThingNotFoundException(id));
         return toResponse(result);
 
     }
